@@ -1,0 +1,13 @@
+{
+  "name": "tugas2-cloud-todoapp",
+  "version": "1.0.0",
+  "description": "Tugas 2 Cloud - Aplikasi To-Do List dengan Docker Compose (Node.js + PostgreSQL)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.11.5"
+  }
+}

@@ -1,0 +1,45 @@
+version: "3.9"
+
+services:
+
+  app:
+    build: .
+    container_name: tugas2_app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: tododb
+    depends_on:
+      - db
+    networks:
+      - tugas2-network
+
+
+  db:
+    image: postgres:16-alpine
+    container_name: tugas2_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: tododb
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks:
+      - tugas2-network
+
+
+volumes:
+  db-data:
+
+
+networks:
+  tugas2-network:
+    driver: bridge
